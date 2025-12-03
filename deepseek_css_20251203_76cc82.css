@@ -1,0 +1,69 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-nordic-cream text-nordic-charcoal font-sans antialiased;
+    overflow-x: hidden;
+  }
+  
+  ::selection {
+    @apply bg-nordic-gold-light text-nordic-charcoal;
+  }
+}
+
+@layer components {
+  .glassmorphism {
+    @apply backdrop-blur-md bg-white/20 border border-white/30 shadow-lg;
+  }
+  
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+  
+  .container-narrow {
+    @apply max-w-6xl mx-auto;
+  }
+  
+  .btn-primary {
+    @apply px-8 py-3 bg-nordic-gold text-white font-medium tracking-wide 
+           transition-all duration-300 hover:bg-nordic-charcoal 
+           hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-3 bg-transparent border border-nordic-gold 
+           text-nordic-gold font-medium tracking-wide 
+           transition-all duration-300 hover:bg-nordic-gold 
+           hover:text-white hover:scale-105 active:scale-95;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-serif font-semibold 
+           text-nordic-charcoal mb-4 relative inline-block;
+  }
+  
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-12 h-0.5 bg-nordic-gold;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 
+           hover:shadow-2xl cursor-pointer;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/50 border border-nordic-grey-light 
+           rounded-none focus:outline-none focus:border-nordic-gold 
+           focus:ring-1 focus:ring-nordic-gold-light transition-all duration-300;
+  }
+}
